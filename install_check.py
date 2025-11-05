@@ -9,7 +9,8 @@ try:
     
     # Only import to verify they exist, but don't need to use them
     import importlib.util
-    assert importlib.util.find_spec("kali_mcp_server.tools")
+    if not importlib.util.find_spec("kali_mcp_server.tools"):
+        raise AssertionError("kali_mcp_server.tools module not found")
     
     print(f"✅ Successfully imported kali_mcp_server v{kali_mcp_server.__version__}")
     print(f"✅ Server name: {kali_server.name}")
