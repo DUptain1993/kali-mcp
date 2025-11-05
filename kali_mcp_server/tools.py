@@ -110,6 +110,8 @@ def ensure_sessions_dir():
 
 
 def get_session_path(session_name):
+    if "../" in session_name or "..\\" in session_name:
+        raise Exception("Invalid file path")
     return os.path.join(SESSIONS_DIR, session_name)
 
 
